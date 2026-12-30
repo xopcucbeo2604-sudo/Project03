@@ -16,7 +16,7 @@ concurrency:
 jobs:
   results:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 55
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -27,7 +27,8 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}     # có → Gemini (miễn phí) đọc bài
           MAX_SESSIONS: "25"
           MAX_AFTER: "20"
-          TIME_BUDGET_MIN: "15"
+          MAX_SWEEP: "25"           # số bài tổng hợp đọc tối đa mỗi lượt
+          TIME_BUDGET_MIN: "25"
         run: python scripts/tim_ket_qua.py
       - name: Đọc lại bài gốc, điền các ô còn thiếu của tin chờ duyệt
         env:
