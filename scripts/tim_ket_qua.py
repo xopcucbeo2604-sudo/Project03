@@ -24,6 +24,11 @@ Chạy trong workflow "Tìm kết quả, bỏ cọc…" (.github/workflows/tim-k
    d. Chỉ nhận khi: Gemini xác nhận đúng phiên, có giá trúng cao nhất hoặc số thửa trúng, và ngày phiên trong bài
       (nếu bài ghi) lệch ≤ 3 ngày so với ngày phiên trong dữ liệu.
    → thêm vào cho-duyet.csv một dòng "cập nhật kết quả" (_cap_nhat_id = mã phiên); Duyệt trong admin sẽ ghi vào phiên cũ.
+   e. Bài chỉ nêu số thửa trúng / tổng tiền mà chưa có giá trúng cao nhất → vẫn tạo dòng cập nhật "kết quả một phần"
+      (phiên vẫn được tìm tiếp cho tới khi có giá trúng cao nhất).
+1b. QUÉT BÀI TỔNG HỢP (chạy trước bước 1) – không tìm theo từng phiên mà gom mọi bài kết quả đấu giá đất gần đây, Gemini đọc
+   mỗi bài MỘT lần, liệt kê tất cả phiên trong bài, rồi ghép với các phiên "Chờ kết quả" theo tỉnh + xã (mới/cũ) + ngày + khu.
+   Một bài có thể cập nhật nhiều phiên. Không phân biệt được phiên nào → bỏ qua, không đoán.
 2. TIN SAU ĐẤU GIÁ – phiên "Đã đấu giá" trong 180 ngày: tìm tin bỏ cọc / hủy kết quả / nộp đủ tiền, Gemini đọc và
    xác nhận đúng phiên → dòng cập nhật "Sau đấu giá".
 Bài đã xem lưu ở data/ket-qua-da-xem.json (theo từng phiên) để không đọc lại.
@@ -54,9 +59,13 @@ MAX_DAYS = CHO_KQ_MAX_DAYS
 AFTER_DAYS = 180
 PUB_WINDOW = 120                      # bài kết quả phải đăng trong 120 ngày sau phiên
 READ_PER_SESSION = 3
+MAX_SWEEP = int(os.environ.get("MAX_SWEEP", "25"))     # số bài tổng hợp đọc tối đa mỗi lượt
+SWEEP_DAYS = 14                       # ngày thường chỉ quét bài đăng 14 ngày gần nhất; 7 ngày một lần quét lại cả khoảng chờ
 FINAL_AFTER = {"Bỏ cọc", "Đã hủy kết quả", "Đã nộp đủ tiền"}
 RESULT_KEYS = ["so_thua_trung", "gia_trung_min", "gia_trung_max", "tong_tien_ty", "nguoi_tham_gia"]
 GN = "https://news.google.com/rss/search?hl=vi&gl=VN&ceid=VN:vi&q="
+# báo hay đăng kết quả phiên cấp xã ở Hà Nội (thêm báo khác tại đây)
+REPORT_SITES = "site:hanoimoi.vn OR site:hanoionline.vn OR site:kinhtedothi.vn OR site:laodong.vn OR site:cafef.vn"
 STOP = set("khu diem o lo dat thua thon xom to dan pho lang xa phuong huyen quan thi tran va cac tai dau gia quyen su dung con lai khac moi cu so nhung cum ho tro dinh cu xen ket hoi truong ubnd phuc vu san xuat nong nghiep truc tuyen".split())
 T0 = time.monotonic()
 
@@ -73,6 +82,27 @@ def fold(s):
 def toks(s, own=""):
     o = set(re.split(r"[^a-z0-9]+", fold(own)))
     return {w for w in re.split(r"[^a-z0-9]+", fold(s)) if len(w) > 1 and not w.isdigit() and w not in STOP and w not in o}
+
+
+def tu_khu(s, own=""):
+    """Từ riêng trong tên khu, GIỮ DẤU tiếng Việt (để tìm Google), theo thứ tự xuất hiện."""
+    ok = toks(s, own)
+    return list(dict.fromkeys(w for w in re.split(r"[^\w]+", s or "") if fold(w) in ok))
+
+
+def than_bai(raw, title):
+    """Như D.body nhưng giữ tới 14.000 ký tự và không cắt ở khối "Xem thêm / Tin liên quan" nằm giữa bài."""
+    t = re.sub(r"!\[[^\]]*\]\([^)]*\)", " ", raw)
+    t = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", t)
+    t = re.sub(r"[*_#>`|]+", " ", t); t = re.sub(r"[ \t\u00a0]+", " ", t)
+    i = t.find("Markdown Content:")
+    if i >= 0: t = t[i + 17:]
+    k = (title or "")[:40].strip()
+    if len(k) > 15 and k in t: t = t[t.index(k):]
+    return t[:14000]
+
+
+def co(v): return str(v or "").strip().lower() in ("co", "có")
 
 
 def read_csv(path):
@@ -130,7 +160,8 @@ def mo_ta_phien(r):
 PICK = """Phiên đấu giá quyền sử dụng đất cần tìm tin: {phien}.
 Mục tiêu: tìm bài báo nêu {muc_tieu} của CHÍNH phiên này.
 Dưới đây là các tiêu đề tin (đánh số). Chọn TỐI ĐA 3 tiêu đề có khả năng cao nói về đúng phiên này (đúng xã/khu, đúng đợt),
-xếp theo khả năng giảm dần. Bỏ tiêu đề về xã/tỉnh khác, phiên khác, thông báo trước phiên, chính sách chung.
+xếp theo khả năng giảm dần. Được chọn cả bài TỔNG HỢP nhiều phiên đấu giá đất của tỉnh/thành này đăng sau ngày phiên, dù tiêu đề
+không nhắc tên xã (VD "Đấu giá đất ven Hà Nội hạ nhiệt"), xếp sau các bài nêu đúng xã. Bỏ tiêu đề về xã/tỉnh khác, phiên khác, thông báo trước phiên, chính sách chung.
 Trả về DUY NHẤT JSON {{"chon":[số…]}} (không có thì {{"chon":[]}}).
 
 {ds}"""
@@ -191,7 +222,7 @@ def read_article(prompt_tpl, r, c, link, texts):
     """Tải bài + hỏi Gemini. Trả dict / None (lỗi, để lần sau) / {} (không đọc được bài)."""
     try: raw = texts.get(link) or D.fetch_text(link); texts[link] = raw
     except Exception as ex: log(f"    không đọc được {link}: {ex}"); return {}
-    text = D.body(raw, c["title"])
+    text = than_bai(raw, c["title"])
     if len(text) < 200: return {}
     pub = c["pub"].strftime("%d/%m/%Y") if c["pub"] else "không rõ"
     return Q.gemini_json(prompt_tpl.format(phien=mo_ta_phien(r), pub=pub, title=c["title"], text=text[:14000]))
@@ -200,12 +231,14 @@ def read_article(prompt_tpl, r, c, link, texts):
 def candidates(r, d, qs, sk, seen, pub_to):
     cands = []
     for q in qs:
-        for it in search(q)[:8]:
-            if sk(it["link"]) in seen or any(x["link"] == it["link"] for x in cands): continue
+        n = 0
+        for it in search(q):
             if not it["pub"] or it["pub"] < d or it["pub"] > pub_to: continue        # bài phải đăng sau phiên, trong khoảng cho phép
-            cands.append(it)
+            if sk(it["link"]) in seen or any(x["link"] == it["link"] for x in cands): continue
+            cands.append(it); n += 1                                                 # lọc xong mới đếm: Google hay trả bài ngoài khoảng ngày
+            if n >= 8: break
         time.sleep(1.2)
-    return cands[:20]
+    return cands[:30]
 
 
 def resolve(c, links):
@@ -261,6 +294,162 @@ def luu_tru(head, rows):
     write_csv(ARCHIVE, h, arows)
 
 
+# ---------------------------------------------------------------- dòng cập nhật kết quả
+def them_cap_nhat(r, dhead, prows, waiting, j, c, link, cach):
+    """Thêm dòng cập nhật kết quả cho phiên r vào cho-duyet.csv. Trả True nếu có thêm."""
+    p, moi = {k: r.get(k, "") for k in dhead}, []
+    for k in RESULT_KEYS:
+        v = Q.num(j.get(k))
+        if not v or v <= 0: continue
+        v = str(int(v)) if k in ("so_thua_trung", "nguoi_tham_gia") else Q.fmt(v)
+        if v != p.get(k): moi.append(k)
+        p[k] = v
+    gmax, gmin, tong, trung = (Q.num(p.get(k)) for k in ("gia_trung_max", "gia_trung_min", "so_thua", "so_thua_trung"))
+    if gmax and gmin and gmin > gmax: p["gia_trung_min"] = r.get("gia_trung_min", "")
+    lai = co(j.get("dau_gia_lai")) and not gmax and not trung
+    if not lai and not ({"gia_trung_max", "so_thua_trung", "tong_tien_ty"} & set(moi)): return False      # không có gì mới
+    p["trang_thai"] = "Đấu giá lại" if lai else "Đã đấu giá"
+    if co(j.get("bo_coc")): p["sau_dau_gia"] = "Bỏ cọc"
+    add = [x.strip() for x in str(j.get("ghi_chu") or "").split(";") if x.strip() and x.strip() not in (p.get("ghi_chu") or "")]
+    if tong and trung and trung > tong: add.append(f"⚠ Bài ghi {int(trung)} thửa trúng, nhiều hơn {int(tong)} thửa của phiên – kiểm tra có đúng phiên không")
+    if not lai and not gmax: add.append("Kết quả một phần, chưa có giá trúng cao nhất")
+    if add: p["ghi_chu"] = "; ".join(filter(None, [p.get("ghi_chu"), *add]))
+    p["link_thong_bao"] = r.get("link_thong_bao") or r.get("link", "")
+    p["link"], p["nguon"] = link, D.src_name(link, c.get("src") or p.get("nguon"))
+    p["link_ket_qua"], p["nguon_ket_qua"] = link, p["nguon"]
+    p.update({"_cap_nhat_id": r.get("id", ""), "_tieu_de": c["title"], "_ngay_dang": c["pub"].isoformat() if c["pub"] else "",
+              "_ngay_lay": TODAY.isoformat(), "_cach_lay": cach, "_da_doc": TODAY.isoformat(),
+              "_tu_dien": ",".join(moi + ["trang_thai"] + (["sau_dau_gia"] if co(j.get("bo_coc")) else []))})
+    prows.append(p); waiting.add(r.get("id"))
+    log(f"    → dòng cập nhật kết quả cho {r.get('id')}: " + ", ".join(f"{k}={p[k]}" for k in RESULT_KEYS if p.get(k)))
+    return True
+
+
+# ---------------------------------------------------------------- 1b. quét bài tổng hợp
+OR = Q.OR
+SWEEP_Q = [
+    '"trúng đấu giá" đất "Hà Nội"',
+    '"đấu giá" đất "Hà Nội" ("giá trúng" OR "trúng cao nhất" OR "thửa đất" "thành công" OR "thu về")',
+    '"đấu giá" đất xã ("trúng" OR "thành công" OR "kết quả") (' + REPORT_SITES + ')',
+    '"trúng đấu giá" đất ' + OR(["Bắc Ninh", "Bắc Giang", "Hưng Yên", "Thái Bình", "Phú Thọ", "Vĩnh Phúc"]),
+    '"trúng đấu giá" đất ' + OR(["Hòa Bình", "Thái Nguyên", "Bắc Kạn", "Ninh Bình", "Hà Nam", "Nam Định"]),
+]
+SWEEP_PICK = """Bạn lọc tiêu đề báo để tìm bài có thể nêu KẾT QUẢ phiên đấu giá quyền sử dụng đất đã diễn ra tại: {tinh}.
+Chọn: bài nêu kết quả một phiên (giá trúng, số thửa trúng, thu về bao nhiêu tỷ, ế, không có người tham gia…) VÀ bài tổng hợp / nhận định
+thị trường đấu giá đất địa phương có khả năng nhắc số liệu các phiên gần đây.
+Bỏ: thông báo sắp đấu giá, văn bản luật, tỉnh khác, đấu giá không phải đất (biển số, xe, mỏ, tài sản thi hành án).
+Trả về DUY NHẤT JSON {{"chon":[số…]}}, bài nêu kết quả cụ thể xếp trước (không có thì {{"chon":[]}}).
+
+{ds}"""
+SWEEP_READ = """Bạn trích xuất KẾT QUẢ các phiên đấu giá quyền sử dụng đất từ một bài báo tiếng Việt.
+BÀI ĐĂNG NGÀY: {pub} (dd/mm/yyyy). TIÊU ĐỀ: {title}
+
+Liệt kê MỌI phiên đấu giá đất ĐÃ DIỄN RA mà bài có số liệu kết quả (giá trúng, số thửa trúng hoặc tổng tiền trúng), kể cả phiên chỉ được
+nhắc lại; và phiên không thành (không thửa nào có người trúng). Mỗi khu/đợt là một mục riêng; KHÔNG gộp số liệu nhiều phiên.
+Mỗi mục có các khóa (bài không nêu thì ""):
+- ngay: ngày TỔ CHỨC PHIÊN, YYYY-MM-DD (suy ra năm sao cho không sau ngày đăng bài). KHÔNG dùng ngày đăng bài, ngày phê duyệt kết quả.
+- tinh, xa (không kèm chữ "xã"/"phường"), xa_cu (tên xã cũ nếu bài nêu), khu (tên khu/điểm/thôn).
+- so_thua (số thửa đưa ra), so_thua_trung, nguoi_tham_gia: số nguyên.
+- gia_trung_min, gia_trung_max: TRIỆU đồng/m² (VD 125.2; "1,5 tỷ đồng/m²" → 1500). Không lấy tổng giá một lô, không lấy giá khởi điểm.
+- tong_tien_ty: tổng tiền trúng của riêng phiên này, tỷ đồng.
+- dau_gia_lai: "co" nếu không thửa nào có người trúng.  bo_coc: "co" nếu người trúng phiên này bỏ cọc.
+- ghi_chu: tối đa 2 ý rất ngắn, tự viết lại.
+Chỉ ghi điều bài nêu rõ, không suy đoán. Trả về DUY NHẤT JSON {{"phien":[{{…}}]}} (không có → {{"phien":[]}}).
+
+NỘI DUNG:
+{text}"""
+
+
+def ghep_phien(s, pub, cho):
+    """Phiên s (Gemini đọc từ bài đăng ngày pub) ứng với phiên nào trong danh sách chờ? → (dòng, lý do)."""
+    tinh = re.sub(r"^(tỉnh|thành phố|TP\.?)\s+", "", str(s.get("tinh") or "").strip(), flags=re.I)
+    tinh = Q.OLD_PROV.get(tinh, tinh)
+    ten = {Q.fold(s.get(k)) for k in ("xa", "xa_cu")} - {""}
+    if not ten: return None, "bài không nêu xã"
+    ung = [r for r in cho if Q.names(r) & ten and (not tinh or Q.fold(r.get("tinh")) == Q.fold(tinh))]
+    if not ung: return None, "không có phiên chờ ở xã này"
+    ds, n = Q.iso(s.get("ngay")), Q.num(s.get("so_thua"))
+    diem = []
+    for r in ung:
+        d = Q.iso(r.get("ngay"))
+        if d > pub: continue                                       # phiên chưa diễn ra khi bài đăng
+        tk, sk = toks(r.get("khu"), r.get("xa")), toks(s.get("khu"), r.get("xa"))
+        khu = len(tk & sk) >= min(2, len(tk), len(sk)) if tk and sk else None
+        thua = None if not n or not Q.num(r.get("so_thua")) else n == Q.num(r.get("so_thua"))
+        if ds:
+            lech = abs((ds - d).days)
+            if lech > 3 or (lech > 1 and not khu and not thua): continue
+        elif (pub - d).days > 14 or not (khu or thua): continue    # bài không ghi ngày → phải khớp khu hoặc số thửa
+        else: lech = 2
+        if khu is False and thua is False: continue                # khác cả khu lẫn số thửa → phiên khác cùng xã
+        diem.append(((3 if khu else 0) + (2 if thua else 0) + (3 - lech), r, khu is False))
+    if not diem: return None, "không khớp ngày / khu"
+    diem.sort(key=lambda x: -x[0])
+    if len(diem) > 1 and diem[0][0] == diem[1][0]: return None, "nhiều phiên cùng xã, không phân biệt được"
+    if diem[0][2]: s["ghi_chu"] = "; ".join(filter(None, [str(s.get("ghi_chu") or ""), f"⚠ Bài ghi khu “{s.get('khu')}” – kiểm tra có đúng phiên không"]))
+    return diem[0][1], ""
+
+
+def sweep(drows, dhead, prows, seen, waiting):
+    cho = [r for r in drows if r.get("trang_thai") == "Chờ kết quả" and Q.iso(r.get("ngay")) and not r.get("gia_trung_max")]
+    if not cho: return 0
+    full = seen.get("tong_hop|_quet_du", "") < (TODAY - timedelta(days=7)).isoformat()
+    dau = min(Q.iso(r["ngay"]) for r in cho)
+    if not full: dau = max(dau, TODAY - timedelta(days=SWEEP_DAYS))
+    sk, cands, titles, ok_all = (lambda u: "tong_hop|" + u), [], set(), True
+    a = dau
+    while a <= TODAY:
+        b = a + timedelta(days=10)
+        for q in SWEEP_Q:
+            if not time_left(0.25): ok_all = False; break
+            for it in search(f"{q} after:{(a - timedelta(days=1)).isoformat()} before:{b.isoformat()}"):
+                ft = fold(it["title"])
+                if not it["pub"] or it["pub"] < dau or "dau gia" not in ft or re.search(Q.PRE_NO, ft): continue
+                if sk(it["link"]) in seen or ft[:90] in titles: continue
+                titles.add(ft[:90]); cands.append(it)
+            time.sleep(1.2)
+        a = b
+    cands.sort(key=lambda x: x["pub"], reverse=True)
+    log(f"Quét bài tổng hợp từ {dau}: {len(cands)} tiêu đề mới")
+    chon, tinh = [], ", ".join(Q.PROVINCES)
+    for i in range(0, len(cands), 40):
+        if ai_off() or not time_left(0.35): ok_all = False; break
+        lo = cands[i:i + 40]
+        ds = "\n".join(f"{n + 1}. {c['title']} ({c['src']}, đăng {c['pub']})" for n, c in enumerate(lo))
+        j = Q.gemini_json(SWEEP_PICK.format(tinh=tinh, ds=ds))
+        if not j or not isinstance(j.get("chon"), list): ok_all = False; continue          # lỗi → lần sau xét lại
+        ix = {int(x) - 1 for x in j["chon"] if str(x).strip().isdigit()}
+        for n, c in enumerate(lo):
+            if n in ix: chon.append(c)
+            else: seen[sk(c["link"])] = TODAY.isoformat()
+    if len(chon) > MAX_SWEEP: ok_all = False
+    n_them, links, texts = 0, {}, {}
+    for c in chon[:MAX_SWEEP]:
+        if ai_off() or not time_left(0.5): ok_all = False; break
+        link = resolve(c, links)
+        if not link: ok_all = False; continue
+        if sk(link) in seen: seen[sk(c["link"])] = TODAY.isoformat(); continue
+        try: text = than_bai(D.fetch_text(link), c["title"])
+        except Exception as ex:
+            lan = f"tong_hop|_loi|{link}"
+            log(f"    không đọc được {link}: {ex}")
+            if lan in seen: seen[sk(c["link"])] = TODAY.isoformat()                          # lỗi lần thứ hai → thôi
+            seen[lan] = TODAY.isoformat(); continue
+        j = Q.gemini_json(SWEEP_READ.format(pub=c["pub"].strftime("%d/%m/%Y"), title=c["title"], text=text)) if len(text) >= 200 else {"phien": []}
+        if not isinstance(j, dict): ok_all = False; continue
+        seen[sk(c["link"])] = seen[sk(link)] = TODAY.isoformat()
+        phien = [x for x in (j.get("phien") or []) if isinstance(x, dict)]
+        log(f"  ▸ {c['title'][:80]} – {len(phien)} phiên")
+        for s in phien:
+            con = [r for r in cho if r.get("id") not in waiting]
+            r, why = ghep_phien(s, c["pub"], con)
+            if not r: log(f"      · {s.get('xa', '?')} {s.get('ngay') or '?'} – {why}"); continue
+            if them_cap_nhat(r, dhead, prows, waiting, s, c, link, "bài tổng hợp (Gemini)"): n_them += 1
+        time.sleep(1.5)
+    if full and ok_all: seen["tong_hop|_quet_du"] = TODAY.isoformat()
+    return n_them
+
+
 # ---------------------------------------------------------------- 1. tìm kết quả
 def find_results(drows, dhead, prows, seen, waiting):
     todo = []
@@ -274,12 +463,15 @@ def find_results(drows, dhead, prows, seen, waiting):
     log(f"Phiên đã qua ngày chưa có kết quả: {len(todo)} (xử lý tối đa {MAX_SESSIONS})")
     found, links, texts = 0, {}, {}
     for d, r in todo[:MAX_SESSIONS]:
-        if ai_off() or not time_left(0.7): log("⏱ Dừng phần tìm kết quả (hết giờ / hết hạn mức Gemini) – lần sau làm tiếp."); break
+        if ai_off() or not time_left(0.85): log("⏱ Dừng phần tìm kết quả (hết giờ / hết hạn mức Gemini) – lần sau làm tiếp."); break
         xa = r.get("xa") or ""
-        kt = " ".join(sorted(toks(r.get("khu"), xa), key=len, reverse=True)[:2])
+        kt = " ".join(tu_khu(r.get("khu"), xa)[:3])
         after, before = (d - timedelta(days=1)).isoformat(), (d + timedelta(days=PUB_WINDOW)).isoformat()
-        qs = [f'"{xa}" "đấu giá" {kt} after:{after} before:{before}'.replace("  ", " "), f'"{xa}" "trúng đấu giá" after:{after} before:{before}']
-        qs += [f'"{o}" "đấu giá" after:{after} before:{before}' for o in old_communes(r)[:2]]
+        win = f"after:{after} before:{before}"
+        qs = [f'"{xa}" "trúng đấu giá" {win}', f'"{xa}" "đấu giá" đất (trúng OR "thành công" OR "kết quả" OR "thu về") {win}',
+              f'"{xa}" "đấu giá" ({REPORT_SITES}) {win}']
+        if kt: qs.append(f'"{kt}" "đấu giá" {win}' if " " in kt else f'"{xa}" "đấu giá" {kt} {win}')
+        qs += [f'"{o}" "đấu giá" {win}' for o in old_communes(r)[:2]]
         log(f"• {r.get('id')} {xa} {d} – {r.get('khu', '')[:50]}")
         seen[f"{r.get('id')}|_lan_tim"] = TODAY.isoformat()
         sk = lambda u: f"{r.get('id')}|{u}"
@@ -305,32 +497,15 @@ def find_results(drows, dhead, prows, seen, waiting):
             dd = Q.iso(j.get("ngay_phien"))
             why = j.get("ly_do", "")
             if ok and dd and abs((dd - d).days) > 3: ok, why = False, f"ngày phiên trong bài {dd} khác {d}"
-            if ok and not (gmax or sttr) and str(j.get("dau_gia_lai", "")).lower() not in ("co", "có"): ok, why = False, "bài chưa có số liệu kết quả"
+            if ok and not (gmax or sttr or Q.num(j.get("tong_tien_ty"))) and str(j.get("dau_gia_lai", "")).lower() not in ("co", "có"): ok, why = False, "bài chưa có số liệu kết quả"
             log(f"    {'✓' if ok else '·'} {c['title'][:75]} – {why}")
             if ok:
-                best = (c, link, j); break
+                if best is None or gmax: best = (c, link, j)
+                if gmax: break                                    # mới có kết quả một phần → đọc tiếp bài khác tìm giá trúng
             time.sleep(1.5)
         if not best: continue
         c, link, j = best
-        p = {k: r.get(k, "") for k in dhead}
-        for k in ("gia_trung_min", "gia_trung_max", "tong_tien_ty"):
-            v = Q.num(j.get(k)); p[k] = Q.fmt(v) if v and v > 0 else p.get(k, "")
-        for k in ("so_thua_trung", "nguoi_tham_gia"):
-            v = Q.num(j.get(k)); p[k] = str(int(v)) if v and v > 0 else p.get(k, "")
-        lai = str(j.get("dau_gia_lai", "")).lower() in ("co", "có")
-        if not p.get("gia_trung_max") and not lai: continue      # quy ước: "Đã đấu giá" phải có giá trúng cao nhất
-        p["trang_thai"] = "Đã đấu giá" if p.get("gia_trung_max") else "Đấu giá lại"
-        if str(j.get("bo_coc", "")).lower() in ("co", "có"): p["sau_dau_gia"] = "Bỏ cọc"
-        add = [x.strip() for x in str(j.get("ghi_chu", "")).split(";") if x.strip() and x.strip() not in (p.get("ghi_chu") or "")]
-        if add: p["ghi_chu"] = "; ".join(filter(None, [p.get("ghi_chu"), *add]))
-        p["link_thong_bao"] = r.get("link_thong_bao") or r.get("link", "")
-        p["link"], p["nguon"] = link, D.src_name(link, c.get("src") or p.get("nguon"))
-        p["link_ket_qua"], p["nguon_ket_qua"] = link, p["nguon"]
-        p.update({"_cap_nhat_id": r.get("id", ""), "_tieu_de": c["title"], "_ngay_dang": c["pub"].isoformat() if c["pub"] else "",
-                  "_ngay_lay": TODAY.isoformat(), "_cach_lay": "tìm kết quả (Gemini)", "_da_doc": TODAY.isoformat(),
-                  "_tu_dien": ",".join(k for k in RESULT_KEYS + ["trang_thai", "sau_dau_gia"] if p.get(k))})
-        prows.append(p); waiting.add(r.get("id")); found += 1
-        log(f"    → dòng cập nhật kết quả cho {r.get('id')}: " + ", ".join(f"{k}={p[k]}" for k in RESULT_KEYS if p.get(k)))
+        if them_cap_nhat(r, dhead, prows, waiting, j, c, link, "tìm kết quả (Gemini)"): found += 1
     return found
 
 
@@ -413,7 +588,8 @@ def main():
     prows = [p for p in prows if not (re.match(r"(tìm kết quả|tin sau đấu giá) \((quy tắc|Gemini), điểm", p.get("_cach_lay") or ""))]
     if n0 - len(prows): log(f"Đã xóa {n0 - len(prows)} dòng cập nhật cũ (bản chấm điểm bằng quy tắc) – các phiên đó sẽ được tìm lại bằng Gemini")
     waiting = {p.get("_cap_nhat_id") for p in prows if p.get("_cap_nhat_id")}
-    found = find_results(drows, dhead, prows, seen, waiting)
+    found = sweep(drows, dhead, prows, seen, waiting)
+    found += find_results(drows, dhead, prows, seen, waiting)
     found += check_after(drows, dhead, prows, seen, waiting)
     head = phead or dhead
     for h in dhead + ["sau_dau_gia", "sau_dau_gia_ngay", "link_sau_dau_gia", "link_ket_qua", "nguon_ket_qua", "_giu_link", "link_thong_bao",
