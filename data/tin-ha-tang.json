@@ -1,5 +1,5 @@
 {
- "cap_nhat": "2026-12-31T00:06:36Z",
+ "cap_nhat": "2027-01-01T00:06:31Z",
  "muc": {
   "Cầu Trần Hưng Đạo": {
    "tu_khoa": [
@@ -72,6 +72,20 @@
    ],
    "tin": [
     {
+     "tieu_de": "Cầu Tứ Liên: Trụ tháp khổng lồ sừng sững trên sông Hồng",
+     "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQYW53ZUhPdzNRcF9BQTJURjROVE4weXlWeEJtN2tDZTdubEhwbG92cGNQOGxnVDRNczZ3bWFxOWlUaGZ2akVBdHZrTmttSEdaYUcydTR0Y2lMMlFXNkF3aEE3cnZqeEFYS21BRGgzTnVrNnFON05INjNjUVZkOVpYX090TTVIeHV0dEN4VklCbUtEUHh6akR2YjFqcw?oc=5",
+     "nguon": "Pháp Luật Plus",
+     "web": "https://phapluatplus.baophapluat.vn",
+     "ngay": "2026-12-31"
+    },
+    {
+     "tieu_de": "Hình ảnh đường dẫn cầu Tứ Liên kết nối QL5 kéo dài đang xây dựng",
+     "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQR2hGblRyYW1tWmtHNHhxWVFETENGbWhtQTA0SUNBbVhhOGJLQ1lYdXdMQzYwWWtrcFVyZEpGQnBvdDhLT0lkMUJRTlpqbDZfYUJtby1zelYzcmNmdENhdUFTX19Ga2ZOS1BKVzNTYlU3dnBDQlBNdjA2cFF1QnBIZkM3WnB5THpHWUVVU2poSjB6YW0xN2plSTRlX0g3OWtYUFhvX3NHUHhMdw?oc=5",
+     "nguon": "Việt Nam Mới",
+     "web": "https://vietnammoi.vn",
+     "ngay": "2026-12-31"
+    },
+    {
      "tieu_de": "Cầu Tứ Liên bắt đầu đúc dầm nút giao Nghi Tàm sau hơn một năm khởi công",
      "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOZDY5VGdPNDlCU2FFdENpV3dQYW4yaEU2aXJvb0k5ZDdNeHpnVHBoVlRSZXlGak9XMnl3OGd1RHAtaUhUUkViQnhZbVhnMVdLa3pqanljX0diM1E3ekJDdVQ3TkQ4SFVfZzFXeEhxYjRreWdmajI3OXo2ZWNKVFgwZ3JFZHNOX1pRZWVGTzRqRk9qdmxkRHVBNUlsT0tsLUhjSEZMSmdoY2pkVW9KemJ0X3hyY3Q?oc=5",
      "nguon": "Việt Nam Mới",
@@ -112,20 +126,6 @@
      "nguon": "CafeBiz",
      "web": "https://cafebiz.vn",
      "ngay": "2026-12-22"
-    },
-    {
-     "tieu_de": "Chỉ đạo mới tại dự án cầu Tứ Liên do Vingroup xây dựng",
-     "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQT2c2aGxMWnNWcnJjVXhKUUxabU9vSWZOcm82dkRXcnUyVlNSN1k0VVIxUjlvU3c5aDlPNUZiU20zOVd6QWR5VnlUN3ZOVEJDR2x1VjRZeUxBVHlrdGUwckVXclV6ODF1ejBxYjV3eWo0bWdfYnk0NWVianBCSV81TTloZUZwNXo5dVQtaURscDBIUQ?oc=5",
-     "nguon": "Znews",
-     "web": "https://znews.vn",
-     "ngay": "2026-12-15"
-    },
-    {
-     "tieu_de": "Cầu Tứ Liên do Vingroup thi công nhận chỉ đạo mới",
-     "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNOG1NUmtDZVhUbFNPNnlGT2FBbi1Zb1lfVE81TWRBNXZRclJYQktEMHhuaU9Ja1JUTnQxX2czWnJyTzlFYTB0clV2OVRxdm5CRFh4VGJzOTN0Tng4QnRBT2JobVgyREFrNjlDUF90aEpWajBueWR2OW14MlVETU9hRUVUcW0xMDhXdWtta0pjOHFMTzVWWkdTQ3kwYkNicHhvWkFfcnFXazl0dw?oc=5",
-     "nguon": "Báo Dân trí",
-     "web": "https://dantri.com.vn",
-     "ngay": "2026-12-15"
     }
    ],
    "trang_thai": "dang_xay",
@@ -482,6 +482,20 @@
    ],
    "tin": [
     {
+     "tieu_de": "Mời thầu hơn 1.657 tỷ đồng làm Vành đai 3,5",
+     "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPZVM1UlduWGUwcVdteng3bVJyTkh2ZlNWamdxbGdSMUVTemtNNnlkSFdnQzEzYzU0cmFlcGwtWXEtcTEtWGdwZGhhaEVXWGtLX0NyeUJNRjlsMlNGaThEeFNqM0RwQW9WTWVsRm8zSzdaSndjNXBaSzlBeWZ0QzZnZExwRW5xQWd1SmhrMk0xWQ?oc=5",
+     "nguon": "Báo và Phát thanh Truyền hình Hà Nội",
+     "web": "https://hanoionline.vn",
+     "ngay": "2026-12-31"
+    },
+    {
+     "tieu_de": "Diện mạo nút giao Vành đai 3,5 - Đại lộ Thăng Long lùi tiến độ đến 2027",
+     "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOaGdiNkd1cjFBOHI1d1Z0RmUyb3g1cXhqUnBtbzFrZVNUa2NNNmdyZ09MUnNxbUpxbm9BRExqUmk4enRLT2tXRkRjTXRBZHAzMWNNQUJ3ZnlmbkRyY3dHUDRpRndSbDd2T0I1NTNLZXItZlczMlpQWmpNSnJ0ellyM3VEa3VBNi1KVUFDNE16aUtETGpVNU1obnV5cml0Q3R1MzA2TnRn?oc=5",
+     "nguon": "Znews",
+     "web": "https://znews.vn",
+     "ngay": "2026-12-31"
+    },
+    {
      "tieu_de": "Công an xã Nghĩa Trụ chủ động phối hợp bảo đảm an ninh, trật tự, góp phần đẩy nhanh tiến độ giải phóng mặt bằng dự án đường Vành đai 3.5",
      "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOSGtSeEZvRDZIS0lXN2ZnYjA0SjJnMVJ4OUFkVjJWM2FaVmticzRtU3llTUdGRm12MmpVTWNWQlk0NV9TaFNkdEoyM3FJSEhxQ2tLWUNDMnpPOGdDZVRBTE51cVVFOThnTFEtYjJ2SEpFNkVvaVBvSmRDQi10bVN3TlQzdGJnS1dDaGJfMEROY3VMbEtKd3MxTzZjbmNlcEVCNHZHU3Y4cjZZeUJOTFQ3dlFtUl9YX1pVcXJadmpYbU0wOEw5RXdCbUh6V1lPci1LMUdPQjZFSzQ0OFk?oc=5",
      "nguon": "Công an Hưng Yên",
@@ -522,20 +536,6 @@
      "nguon": "Việt Nam Mới",
      "web": "https://vietnammoi.vn",
      "ngay": "2026-12-16"
-    },
-    {
-     "tieu_de": "Nút giao Vành đai 3,5 - Đại lộ Thăng Long lùi tiến độ đến hết 2027",
-     "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOY1dzcWtVWGZCYzFINmg3YVE0VU5SbHNvNlJlUlFoX2RLcndsZkZwYjJzdEdaQWZzUnRMa3NucF8yUG9VajJvV2VwYi1DLXZSTDh4NGtEVXFsY0RtLVJLWWVMemdGZnVzUnpNaDI1NmxKYVZFS0E3S1p1ZE1WUUJWNERKYWRfUDBOMkIwOTRoYTlnenNmemc4VENfQXZPTDdTa3c?oc=5",
-     "nguon": "Báo Tiền Phong",
-     "web": "https://tienphong.vn",
-     "ngay": "2026-12-15"
-    },
-    {
-     "tieu_de": "Hà Nội lùi tiến độ nút giao Vành đai 3,5 – Đại lộ Thăng Long đến hết năm 2027",
-     "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOd1dXWERNRFhud2txSUZad3RiRGJMVlF4QTRTTmZPa1lFbUc0Y21zVUZNUy1tb2cxbkZIaS1BVndHNEk3WFpLd3VYNm9Ya3hVVDdJYWNmSGlpR0pLM2tJNFlMWVZiYXpheV9iRHM2eUw3OTdvQkhmaTBDRF83SDROakRMaGtxWDloT19mOGNvR2x4TklPdkhYWVRRQlR4R2cwdzBoU1JQeEtaTGN5NDFJQ0RxNjJyMEk?oc=5",
-     "nguon": "Pháp Luật Plus",
-     "web": "https://phapluatplus.baophapluat.vn",
-     "ngay": "2026-12-15"
     }
    ],
    "trang_thai": "theo_doi",
@@ -801,6 +801,13 @@
    ],
    "tin": [
     {
+     "tieu_de": "Sân bay Gia Bình và tham vọng trung tâm hàng hóa hàng không",
+     "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQZGpFYjJUenh1LVBrYVU2cTZoNkYxcERNZG9Ed1h1R0wycm5WNkMtTGZ4dDMwSUVVNnZRNkFIZUZtUTU2aEIxcU41YnpRT3dUcVZ1XzFOM2NyWE5yY25kWnNHMm1FcGg4R2tNeXUzVVhCbUVrS0N0T2RNSkd1OHRsaTY1UVpLTldaYTdPdmZKU29Eak1aLTR1UWVpSU5ad2ZOX09r?oc=5",
+     "nguon": "Báo Tuổi Trẻ",
+     "web": "https://tuoitre.vn",
+     "ngay": "2026-12-25"
+    },
+    {
      "tieu_de": "Sân bay Gia Bình: Cửa ngõ hàng không mới, hướng tới trải nghiệm khác biệt cho hành khách",
      "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOOWhmLUl4NFRUN3JYZlZkanNnelk0WGE2WDZnT1E4b2c1bi1Fc00wZWRwTk1FdGRmZlBNRGZMWFZNRXpneDhWTV9CRzFjblpzRWNrYnV0bFFSaGlidmpmU2pzUzEzUVNxSmRRWmlJZHRKRkthNWdhUTR1MVhKeTh0WDB0d1VibEtzeUhUU3FKMWw4WWQyQVJmNVpodGVlcTdiQ25NdFdXc0tBVjFvNjc2WThOZkZQMG00Ylhtc0tWYmthRXd1SUpFdEpWZTBXRnhvc21NSWJPTW4?oc=5",
      "nguon": "Báo Dân trí",
@@ -847,13 +854,6 @@
      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPT2d1STlMd2d1Z21ibFhQQlRaTkpzaW5XdlJ6a2V3N3o5c3psUFhCWm9NU2ZNQTNmcTJYYmNVNWJIWVhDeXZKZ09FTElUQ1ZaX0F4NHIya0VtVmpuNnRpVnkzWTJKdVZqMmJTeThmMk1aenB5aGMzZ2ZubjNJQnYxSmQySWZDLWdKcVRqTjR6S1Ztb2RkT1FzOXFRZmM?oc=5",
      "nguon": "Báo Đấu thầu",
      "web": "https://baodauthau.vn",
-     "ngay": "2026-12-16"
-    },
-    {
-     "tieu_de": "7 tuyến cao tốc kết nối sân bay Gia Bình",
-     "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNZEpwS1g0WGt5V2JtU0FYQVZDZTZPbWVLTmVTN0JHbk1PcVNXWjZ6VFRZeVppeHkyX1Jrd0JNeEdOaGY5WDhQRlQ1WjhCblotR0hvLXpBMTdEdW52V3B2MTBDYlFrMVhFNnE2RjRtNk8wd0dkZmdyVi1SVmdEMzcwTg?oc=5",
-     "nguon": "VnExpress",
-     "web": "https://vnexpress.net",
      "ngay": "2026-12-16"
     }
    ],
@@ -1290,6 +1290,13 @@
    ],
    "tin": [
     {
+     "tieu_de": "Phường Long Biên chỉ định thầu gói thầu xây đường trên cao kết nối cao tốc Hà Nội - Hải Phòng hơn 1.800 tỷ đồng",
+     "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxOQTJXelc5Tl9CdU1oenFfdlRRSDg1NUNzZV96MFAyOWdjWlExRC1sRWpNcWNndEtSZzlqOVVaWmpPS2s2RV8wYno0X3N0ZVpHei12LU5zaEpvX2J1VTRJbExrVmx2VmJ6ekFHTTBtaDhkMUtUWUJ3dVZpLU5SMHV0bEZndEl2OFhGY01sQUZWRWRlODlvd2xHUEx6NW1uekpRWkprZUhDN2x2ZGdBVm9VYkkzQ2E4Z2F6R1Q0UjhnMGhGak5kQkJzUk9rSWtaZDZGZFhEMnhVQm1WRVN4SlRN?oc=5",
+     "nguon": "Báo Đấu thầu",
+     "web": "https://baodauthau.vn",
+     "ngay": "2026-12-31"
+    },
+    {
      "tieu_de": "Cao tốc Hà Nội - Hải Phòng: Khẳng định vai trò huyết mạch vùng kinh tế trọng điểm phía Bắc",
      "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOZ3NlU2c3ekxFcTQ3VUZuZDl0Xy1fa0xSSWdoR3R4WF9IdDYzY0gxYS1PZmlyNEJRaUdJeXFqM0JGUWVLQmdNNHlYZWpuMGFJci16ZDRabmJLQ3ZtUndWTUw4eUZ0bFV2OTlXbXhaWE92clhGS1B1cG9ldHNHS2V2RmZXWGNIazRDTnFURmU3T1JMQlBZYjdkWW1jX3EzNDlBV2VERUVLNmRlckxMNjBGSURYQ2tRX3hIWmxmSW5kN1YzNUw3VFFXTERWaw?oc=5",
      "nguon": "Tạp chí Diễn đàn Doanh nghiệp",
@@ -1337,13 +1344,6 @@
      "nguon": "VOV Giao Thông",
      "web": "https://vovgiaothong.vn",
      "ngay": "2026-12-16"
-    },
-    {
-     "tieu_de": "Cao tốc Hà Nội – Hải Phòng lùi thời điểm tăng phí đến ngày 1/4/2027",
-     "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNa2R0b055MUdqc3JHeVNEbV96azZ0Wk1QeTVZdW93UVZlUC1hVm9wbUpEdS00QU1DanNUZmVuX2F4V2F0OS1OVWh4QWFINjRwMnVoVTFoX2VXcFFtR3dLQ3JYbUZfdjNnWFF4anBweWlrTmcxckxwZy1EMTdEdWl0TnFQbDJJNjRGR2lwNTdsbEFQREFLbGxhRXJXQXdKTTMzRnNDbHJESDU?oc=5",
-     "nguon": "Tạp chí Doanh nghiệp và Hội nhập",
-     "web": "https://doanhnghiephoinhap.vn",
-     "ngay": "2026-12-16"
     }
    ],
    "trang_thai": "theo_doi",
@@ -1354,6 +1354,13 @@
     "cao tốc Nội Bài - Lào Cai"
    ],
    "tin": [
+    {
+     "tieu_de": "Cao tốc Nội Bài – Lào Cai: Những ngày nước rút trên công trường",
+     "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPd0tzbWFLcW5nSFREMUV1MXVsVmZ1U2ZzRUVlMVZoVi1Xdzk1ZG5TOXp6NkxyLUFicUtFZzM0UVBVbllZSW1yNVJTM0NuZGRKVmk1c1JsUnkxVjlOdjVReFJMaE9FTmxmOHVIdzJLVDAyQklpenpTTTBXNmV6MlREU2ZKX1BpMW9tbTNveUptM1pRLW1veVhmMlNyc1k4OXdWRzZSQ2RWRDNXd1RL?oc=5",
+     "nguon": "Trung tâm Nội dung số và Truyền thông",
+     "web": "https://vietnammedia.vnanet.vn",
+     "ngay": "2026-12-31"
+    },
     {
      "tieu_de": "Thông xe kỹ thuật hầm trên cao tốc Nội Bài – Lào Cai, hướng tới hoàn thiện tuyến 4 làn xe",
      "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQdG5xMk91VDdKaUpibml3Y0F0c1ItNXR4eTZ2Y1huVTNsU0VNZ2JESVN0bVZxVWh5OG8tUzZkczdrbFdUTnpfVjRnX05iUWxQXzJPTzctVzRSTmZpYm13R2Q3X1NzQjN3TnVvamZadkxjTUw2aVFXZWRueHV1SzJ5SUh6cXB4Njc2MnZGazVFT1QwMU16ZXA0N0hZeThoTTB1clVyOTE1TEp1b1hRdGJlLXdBUWN5c0J4X0Zr?oc=5",
@@ -1401,13 +1408,6 @@
      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOUXU1MDNEVTBEdlRpT095cmRBdjZycm5uMUhZYTJZMDRaQWNBWGh5ZFpUZl84dGFSVjRUZnNxUzBhX1BrdnNxMXkxbWxBaHVfaXQzak5KYS1iTFBuLXV1bTFVaFRVNDJ3RU8wUmRGTTJ6UkJWWmVQRF8zU2VtZVBPdG9mVUhtV21WNktwUHNINktfRGN2d0lhRWVSbnJsMG9yTFE?oc=5",
      "nguon": "Pháp Luật Plus",
      "web": "https://phapluatplus.baophapluat.vn",
-     "ngay": "2026-12-28"
-    },
-    {
-     "tieu_de": "Cao tốc Nội Bài - Lào Cai phấn đấu hoàn thành mở rộng đoạn Yên Bái - Lào Cai trong quý I/2027",
-     "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPSC1IaS1RYjdfSTFpM2tUQW5vazBUTG52OGUzSDNQdU82V0t3bktFTFVRR3E3Y0pyWThOUzVRWGxLV2tDMmV6QmpTN2taYjZpVVh5U1gwMEUzNTJxYzhnNVBrRFcwWTR0Y054RTlkZHQ2a3htYUVsNDk3UVpGRERqUkVQaTBiLTJCRFBrNmdVakV4eDNZbmVqOXRQTHJjLWI4ME8zQTJKS0JqZmZha284cFNaVGVCQ2hzdV91RG9mZ1QzZGM3RzNXMGhR?oc=5",
-     "nguon": "Tạp chí Doanh nghiệp và Hội nhập",
-     "web": "https://doanhnghiephoinhap.vn",
      "ngay": "2026-12-28"
     }
    ],
@@ -1485,6 +1485,13 @@
    ],
    "tin": [
     {
+     "tieu_de": "Hé lộ vai trò tư vấn Việt tại siêu Dự án đường sắt tốc độ cao Bắc - Nam",
+     "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPTlNvU05zeC1jYldId0xTZWNPS0JKU1ZqbERYX1VMdC1sTnppOVJtVTFjUXFGajZVQ0k4MEpGRXJkUEVQa0UtQ2hISHlBTlVLQTk4M09fWkF2SGVVTW5jdjVZLWxMdTV6YXdabE5Qa1F1eHVsbEpOTWF4TFRId2x1UzVmYXg1Mm95NXBPZFdzblJEalRHVWNSR0VCc1E3WGxfSjM4ODJPbw?oc=5",
+     "nguon": "Baodautu.vn",
+     "web": "https://baodautu.vn",
+     "ngay": "2026-12-31"
+    },
+    {
      "tieu_de": "Bộ Xây dựng đặt mục tiêu phê duyệt dự án đường sắt tốc độ cao Bắc - Nam trong năm 2027",
      "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQbGI1MzJKU21MTXpjelhMalQ3QW5Vb2NpWmdfVmRaU05Sa1pMNVkzeEtjcDhRbXZvY2I2ZGNnX3dHamNDSHB3anFUZS12emZmdHIyN3BKa0tZTjZvLUZ0RFpoZlA0aUctclhOTi1xSHVhQlNOa2J6ODhlNEFJTENLUUY4aVdKU2NnMGwydGNyZGp0a0FnNnNUaWVoQTVmOEZxVzE5aWpXaHpiNlgyc0FoN3M0OHpVUnRObmE1VVFoc2VOdw?oc=5",
      "nguon": "CafeLand",
@@ -1532,13 +1539,6 @@
      "nguon": "Báo Thanh Niên",
      "web": "https://thanhnien.vn",
      "ngay": "2026-12-25"
-    },
-    {
-     "tieu_de": "Đường sắt tốc độ cao Bắc - Nam: Đẩy nhanh thẩm tra thiết kế, hướng tới khởi công các dự án thành phần",
-     "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPR3hNNEpEY0FBWXpkY2VGMUJocDVlbHhtQkNPZkdxV2VDbTNveTZLcG5mbTdoTVBmaXpMN1BjdVNNalBCMXFqUldyQ2pNSDktUmpmQ2szQndkVEJqdzB6bjVaWXhMdTJESjFBNmd3cUV1OUFvWF80bTh1R2hUX1czYzJ5T3JabENmdl9wMnJmdm5sa3l0WWVNQTd2aDdZck1jMXBZQkZ2RlJrZUY1RVRjaUk2UnBiSnNxMjh4cWhBX2FlY2pxUVVZZ3p4RjZYRzRyZHhLaHNR?oc=5",
-     "nguon": "Tạp chí Doanh nghiệp và Hội nhập",
-     "web": "https://doanhnghiephoinhap.vn",
-     "ngay": "2026-12-25"
     }
    ],
    "trang_thai": "theo_doi",
@@ -1561,6 +1561,13 @@
      "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPQVhzQXJtVnhGeUpLbm5ibmZXR3VXYUFDU21JYzlxVExpSkxCMl9ZSGNqWkxsNmc3bVBXX19zMU9udGcwTXIxRzFfYXFCNi1qT3dKbVpTa2NnXzlDNlo2Nm8zem9yZUkwMTdaa29lMHNlcEpCWlpCU3lkSFZ3MDFsY2MtLURtWXZhQk1sczI0RUoxNUZQWTFLWE9QYWxILTdTaVNMMnJZUlVNLUdaVmFWWUpld20xM3VFVnJPWlQtLUpiTEE?oc=5",
      "nguon": "CafeF",
      "web": "https://cafef.vn",
+     "ngay": "2026-12-25"
+    },
+    {
+     "tieu_de": "Xã Xuân Ái chi trả hơn 33,5 tỷ đồng bồi thường giải phóng mặt bằng Dự án đường sắt Lào Cai – Hà Nội – Hải Phòng",
+     "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQcHBxMW5DaWxMZFJoaVRxX2RzdnhwVndHV0lkTXJaZThTWUtfM1ZyOHVvNmxpcHJNUHc3SU44WUkzblVvYlIxUGdlWWQ1MWY5WS1FcHZUdWw4MnNDOW1RRmU0d0pPQ0VFZUFIS3l4WndxNy1lcnU0YmZrY2YxcDBUb1A2dGZMb3Y1d1ZrOHZIekFQYUM1dnJsbTBuSm9VbEhoY1JWbGVDa2lVT1haVE5nUWlOWmVZdDBwYjVpVmNSLXBoWXE5N09xbEUxQ3VYb0hKMG5GSXhIcnU4QTg?oc=5",
+     "nguon": "Báo Lào Cai điện tử",
+     "web": "https://baolaocai.vn",
      "ngay": "2026-12-25"
     },
     {
@@ -1597,13 +1604,6 @@
      "nguon": "dangcongsan.vn",
      "web": "https://dangcongsan.vn",
      "ngay": "2026-12-23"
-    },
-    {
-     "tieu_de": "Hà Nội dự kiến chi hơn 15.873 tỷ đồng giải phóng mặt bằng đường sắt Lào Cai - Hà Nội - Hải Phòng",
-     "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNSGdwU21wY1dFR3ExMy1SYTM0VjY5YThwT0NrcFhYU2hzMTFuVDRwVXhTNVUzUzVYU0tFcEFPTkhObFlQV2xUM2d1SmZYdEdjU1FyZUoxcVZqanVCMHVOdWtLQWg2S3IyYk9zMkh5VzFMQXhSc3dCMGpzbFN3VENhRUk3YjFtVFFaaFFSUU00LVpzNU1DeG9ab1l6T3lkWk8zYjE4MEVoeDJ6cmNtR3cyLWc0S29BYkZLMDdr?oc=5",
-     "nguon": "Báo Đại Đoàn Kết",
-     "web": "https://daidoanket.vn",
-     "ngay": "2026-12-23"
     }
    ],
    "trang_thai": "theo_doi",
@@ -1623,6 +1623,13 @@
     "cầu Đuống"
    ],
    "tin": [
+    {
+     "tieu_de": "Cầu Đuống mới mang hình dáng hoa trước ngày thông xe kỹ thuật",
+     "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPYkRrQk5KcVFXSHB5OWplNDhWejY1R3RBNE13MUlpM2FDS19PR1hmdnpWeTh0dnFVdTMxMkJQZi13ZmJWWEFZNjVQckdZdlhPTko4NFRRb0FGbG5EakpieUhPMC1JNXhvNmxCYm84VmNzMGxNbm82Y3ViYzRHWG1keGxqYW9UdDFyOUpWcHRmbjVwMGxDMVNSdnJiOGRNMDRK?oc=5",
+     "nguon": "Báo Tin tức và Dân tộc - TTXVN",
+     "web": "https://baotintuc.vn",
+     "ngay": "2026-12-31"
+    },
     {
      "tieu_de": "Cầu Đuống mới đối mặt nguy cơ lỡ hẹn thông xe kỹ thuật 31/12",
      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOd2pUbHI1eC1xOVBXWlJocjRoS0RpUWZubjdjUWNpTVVSNE5IaFk5OVh6d0xRd1ozVElOTEFFS2ViOUd0STdKYk9aN2hNVUdZZXdNMXVYTzIxMm11LTdWeUpSdTZROXBlNkIzNV93RE1SVVpXbklROTBjMFF5ejVJOExtc1J0UXpKVTY1eDRkVXRjdmtsdDdoa3BRaG0zUQ?oc=5",
@@ -1671,13 +1678,6 @@
      "nguon": "Báo Dân trí",
      "web": "https://dantri.com.vn",
      "ngay": "2026-12-24"
-    },
-    {
-     "tieu_de": "Diện mạo cầu Đuống hơn 1.800 tỷ đồng trước ngày thông xe kỹ thuật",
-     "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxQODdLODNkRnFlMVo2R1ZXajV1NHQ1MTQ5d1l5NTRqb0ttcktScTc2ZFJtbUN4QTdBRlNTVnBrTm9yQjZ2WHFfWmx5d3ZlQTVUWl9wbDdFeG02TFIzMVVlVDlENU1qYU5ESHBlQW82QzJtU3BGdG43WkdWWFJBM3FLa2F6UDF0VWdCSk9BY3RWMWlIRkFFSzBzcERmOXdzZw?oc=5",
-     "nguon": "Việt Báo",
-     "web": "https://vietbao.vn",
-     "ngay": "2026-12-24"
     }
    ],
    "trang_thai": "theo_doi",
@@ -1696,6 +1696,13 @@
     "vành đai 1"
    ],
    "tin": [
+    {
+     "tieu_de": "Đến hạn hoàn thành, cầu vượt Láng Hạ - Giảng Võ trên vành đai 1 giờ ra sao?",
+     "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQY0NxVklsZUloYUVOd1gyNG9uSHBvSGJMQkVfaVFhYU1Zam5HT3I0aHo1bGNVWmw2RTNWU3Fzc1VzZmp3ZVl6TWNzSm1DQk5ZVDdWT19NMG1SdlUzMlY5VlU4UmVzVXZsTnNpQ0pLLTl3SkdvbzVqSFVGSFVpRkdBbDRNUndXRnBNMVZ6U1pqdHZVald6c3hGVDlaUy15c1E5OV9Oa0FCdmRBQWhVbUd1ZXR3?oc=5",
+     "nguon": "Báo Tuổi Trẻ",
+     "web": "https://tuoitre.vn",
+     "ngay": "2026-12-31"
+    },
     {
      "tieu_de": "Cầu vượt Láng Hạ - Giảng Võ trên tuyến Vành đai 1 băng băng về đích",
      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOR0NxVDZuTHROY1ZmVzdiME50dEh1eDVUUHhkZnZGWnduY25CTUltS2dBRmllSXdueTdpTXdvcngwMzFYaTRNLWFselREZjdtQm9ZdXoybktmM0U0OXp4SWgtcjBkTTBoVjRLMXNrVWZvemx1TXBOVFlnN1lReDVrZXlzenN4b3NRUnNoZ3JNRG5KQmFRY2FwWTJac3Brb21GTlAyTzB5cWEtb1Q0?oc=5",
@@ -1743,13 +1750,6 @@
      "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPOUF1cHkxSi12ZklINE52TzVZY1JGNkUwWV8wa3Q1TldPV3RZVS0zcmktQ2ZtWXhfUnk3NURjVTdoekEyZUJzUVNUazMyVVFJanNBMkVhM2VtbzVsRnhPQUdpQ2RNYk95MmVxTk8tTGh0d2FIOVM0UTE4YzdlMUtOTDN5MnVPUUkzTWJOQnRDd3ExaHRvX216QldiQUtscE5iWTl0b0FSTHFkZG5rN1ROMllXdUNmMkQyamhiMFFxXzlRNHVUaGNhTElJSTYzYnpzV1FJ?oc=5",
      "nguon": "Báo Tuổi Trẻ",
      "web": "https://tuoitre.vn",
-     "ngay": "2026-12-22"
-    },
-    {
-     "tieu_de": "Hiện trạng cầu vượt Vành đai 1 dự kiến thông xe trong năm 2026",
-     "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNaGZCRHZ3OFpneWxidkRYZU9zTzh5WXhiMU1INzF6OWQwWWM2SDJhc1I1NEdQQlRKb2p4elBieVZ6Sk52MDhPaHpLM0VUcjg5djd4NTMwcDBnTVZ1QVdFdk93QzJQWVJMSUtmTkJIeTZhcWgtUGpHVkFWVVFmUlZfZVo3NjVUdWZkNWcyVlhBckp4eVB6SlJneDNwN3k?oc=5",
-     "nguon": "Thông tấn xã Việt Nam (TTXVN)",
-     "web": "https://happyvietnam.vnanet.vn",
      "ngay": "2026-12-22"
     }
    ],
@@ -2938,6 +2938,27 @@
    ],
    "tin": [
     {
+     "tieu_de": "Phú Thọ chốt phương án làm tuyến nối Vành đai 4, phân bổ vốn xây cầu Sông Lô mới",
+     "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQcGpnOXhZbENuTWFYQWNEU050ekFlN2RwSThseWxwOE45dGxUVEMyMmlNQlZCcWx2WjZtWHBEQ2wxcV9nNGhSNTd4UnpmMVZwdlk2NzRXSl83WjZpQXA0UHUwX05yOG43TEtHcVVtYmRNYjVhQmQ3WG5IeHlsMXI2N2FaVG5YTnBLZmktc0dVOFJwXzlRQ3FMa0hSWmVGNmZ4cUs0SUxWYVAzQ1RRYnpEbmgtR0llVjB5?oc=5",
+     "nguon": "Laodong.vn",
+     "web": "https://laodong.vn",
+     "ngay": "2026-12-31"
+    },
+    {
+     "tieu_de": "Phú Thọ xây cầu Sông Lô mới 4 làn xe, tổng vốn đầu tư hơn 1.000 tỷ đồng",
+     "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQOUJRRmMxTW5EZlBTOU9mRnp5UndQY0hMTGhXYkNPUXhKTUV3Z3F3VFlFTm9Ec0lGdFc0X19OaW5sSlpZOUtieEh1OVFua0lJRVcwLTNZOXBJYUFsbG9GMllKRHJwZ0FNelBCTzVacnVkMGxrSnVTMTN5a1dXa1lSaU5XN185Ykc3MnNfcnFKSjJybVljOWF2VWs5dFJGZW1Xc3dQcnNESGw5X2RZZ0E?oc=5",
+     "nguon": "CafeLand",
+     "web": "https://cafeland.vn",
+     "ngay": "2026-12-31"
+    },
+    {
+     "tieu_de": "Phú Thọ duyệt dự án xây cầu Sông Lô mới quy mô 4 làn xe, vốn hơn 1.000 tỷ đồng",
+     "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOQ0ItOVdjbm9lV3V5bjF4MHp4UXluakJxelh1eThEX3ZBNkFDQTgxZE1CNDBNYVZZblhNZTFBdXg0SlhWWGtoVHRrVU1lV0ZUMGI5NHRuOVNqbjNXU0RaMDZ0RDlabTd4UWNsellkUlRwMjZ1Y3FzWGJpUEhQTlRab3dhaG1wQmhUVFhDaEU0Mmo2bU5ObzFOamNaSDRJM01ZRWxlVg?oc=5",
+     "nguon": "index.vn",
+     "web": "https://index.vn",
+     "ngay": "2026-12-31"
+    },
+    {
      "tieu_de": "Phú Thọ duyệt dự án xây dựng cầu Sông Lô mới hơn 1.000 tỉ đồng",
      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPZ21yTnpwcUZuVng5SWlfLWZNLVowVTRqdU0wU1JpN0g2c2twWVl2Wkp0Vng3Y1JmY0EzTGljVWM2R2hzRjZ2ZkNENzE4VkRZMndRa2d0OWlELU04NEw1eW9fcDg1bVNfSU02VzNBT0N5TkJVY1p5cDcwTzR3ZHpBdEh5YkNEYlFmOGdCVUZJVUxJY1ZFYlN2b2wybG1ucWN3?oc=5",
      "nguon": "Laodong.vn",
@@ -2971,27 +2992,6 @@
      "nguon": "Báo Tri thức và Cuộc sống",
      "web": "https://kienthuc.net.vn",
      "ngay": "2026-12-18"
-    },
-    {
-     "tieu_de": "Phú Thọ xây cầu Sông Lô mới 4 làn xe hơn 1.000 tỷ đồng",
-     "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNaUZYQVl4WXhpNHFuMVdvY29uNU84MUZxMXptRk45TnV5dHI1M0hybGF3OTJPZkpBSmtZbmpaVXVZNVFPdXdyMjFGRFlPNGxnU3pDRzFIRkRNek1YZWdCX214QjRDR1R1QklKN2VWX29FM1BKcjAzdTBPM01XTE9md1llcl96SDhVV0djLUxQdjlaMURmbTFucw?oc=5",
-     "nguon": "CafeLand",
-     "web": "https://cafeland.vn",
-     "ngay": "2026-09-10"
-    },
-    {
-     "tieu_de": "Hơn nghìn tỷ xây cầu Sông Lô mới ở Phú Thọ",
-     "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPal9hTE1Wa0ZwakhJeURuTzI1bUN4a0VKMjdWSUZBOGxYa2xYTDhZbjBsOURkNHVNUEQ2M3hubm42Q2R2Y2FQZUhhamlSakVlVi1uZm1KSy1WVHBSbHZXUU9lMXpmRXR3ZVYwTVB1U3ZPcVU0eXRqVk9rUWljTVRJSWZDVklLQmtYcFM0?oc=5",
-     "nguon": "Việt Nam Mới",
-     "web": "https://vietnammoi.vn",
-     "ngay": "2026-09-09"
-    },
-    {
-     "tieu_de": "Xây cầu Sông Lô hơn 1.000 tỷ đồng, dài 4,15km",
-     "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBXZW10T2FlenVUeDdZZktxNTFfQUhVUXZPbm55SVk3enRmcjB1alBSckZqTGxFS2dEZ1JJYUpKTjVfSHhUdzhHbDZtQTB2UkQ1dFVuVURjYm1WYTlyWHY3MjZEWENjMGtHdklQNVp5TnlUaUM2TlV1SA?oc=5",
-     "nguon": "MoneyF",
-     "web": "https://moneyf.vn",
-     "ngay": "2026-09-09"
     }
    ],
    "trang_thai": "quy_hoach",
